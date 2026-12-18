@@ -234,7 +234,10 @@ def main(task):
     print("\n== 3. Workers run (routed to specialists)")
     findings = []
     for p in plan:
-        out = run_agent(p["instructions"], p["role"])
+        extra = ""
+        if p["role"] == "writing":
+            extra = "\n\nResults so far:\n" + "\n\n".join(findings)
+        out = run_agent(p["instructions"] + extra, p["role"])
         findings.append(f"## {p['title']}\n{out}")
         print(f"  done: {p['title']}")
     findings_text = "\n\n".join(findings)
